@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Projetos | Inteligência Coletiva em Sistemas Web - IFRO</title>
+    <style>
+        :root {
+            --black: #0a0a0c;
+            --near-black: #131316;
+            --purple: #7c3aed;
+            --purple-dim: #4c1d95;
+            --purple-soft: rgba(124, 58, 237, 0.12);
+            --line: #26262b;
+            --text: #e9e8ec;
+            --text-muted: #8a8890;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .badge-institution {
+            display: inline-block;
+            border: 1px solid var(--purple-dim);
+            color: var(--purple);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            max-width: 780px;
+            margin: 0 auto 1rem;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--purple);
+            margin-bottom: 2rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1px;
+            background-color: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .about-card {
+            background: var(--near-black);
+            padding: 1.75rem;
+        }
+
+        .about-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .about-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        section#sobre > p {
+            max-width: 780px;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        section#sobre > p strong,
+        section#sobre > p em {
+            color: var(--text);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1px;
+            background-color: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .metric-box {
+            background: var(--near-black);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 2.4rem;
+            font-weight: 700;
+            display: block;
+            color: var(--purple);
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.4rem;
+            display: block;
+        }
+
+        #resultados > p {
+            max-width: 780px;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        #resultados > p strong {
+            color: var(--text);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--line);
+            background: var(--near-black);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.15s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--purple-dim);
+        }
+
+        .project-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            color: var(--purple);
+            border: 1px solid var(--purple-dim);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 1rem 0 1.5rem;
+        }
+
+        .btn-github {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--line);
+            padding: 0.65rem 1rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-github:hover {
+            background-color: var(--purple-soft);
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .gallery-item {
+            border: 1px solid var(--line);
+            background: var(--near-black);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .gallery-caption {
+            padding: 0.9rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        footer p:first-child {
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge-institution">IFRO · Campus Ariquemes</span>
+        <h1>Projeto Integrador: Inteligência Coletiva em Sistemas Web</h1>
+        <p>Mostra de soluções tecnológicas desenvolvidas por estudantes do Técnico em Informática Integrado ao Ensino Médio, inspiradas nos Objetivos de Desenvolvimento Sustentável (ODS/ONU).</p>
+    </header>
+
+    <main>
+        <!-- Apresentação do Projeto -->
+        <section id="sobre">
+            <h2>Apresentação do Projeto</h2>
+            <p>
+                O Projeto Integrador articulou de forma prática e interdisciplinar os saberes das disciplinas de <strong>Projeto e Desenvolvimento de Sistemas</strong> e <strong>Programação Web</strong>. Utilizando metodologias ativas como <em>Design Thinking</em> e <em>Aprendizagem Baseada em Projetos (PBL)</em>, os estudantes foram desafiados a identificar problemas reais da comunidade e propor soluções de software funcionais.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Ideação e Empatia</h3>
+                    <p>Mapeamento de necessidades reais dos usuários por meio do Mapa de Empatia e alinhamento com os 17 Objetivos de Desenvolvimento Sustentável (ODS/ONU).</p>
+                </div>
+                <div class="about-card">
+                    <h3>Engenharia de Software</h3>
+                    <p>Elaboração do documento de requisitos, modelagem de diagramas UML (casos de uso, classes, DER) no PlantUML e prototipagem navegável no Figma.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Desenvolvimento Web</h3>
+                    <p>Construção de Produto Mínimo Viável (MVP) funcional utilizando a pilha Python, Flask, SQLAlchemy e SQLite, com versão publicada no PythonAnywhere.</p>
+                </div>
+                 <div class="about-card">
+                    <h3>Apresentacação de Resultados</h3>
+                    <p></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo dos Resultados -->
+        <section id="resultados">
+            <h2>Resumo dos Resultados</h2>
+            <p>
+                A metodologia impulsionou a transição de uma aprendizagem passiva para a construção autônoma de tecnologia com utilidade social. Os resultados foram socializados na <strong>Semana Nacional de Ciência e Tecnologia (SNCT)</strong>.
+            </p>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-number">11</span>
+                    <span class="metric-label">Sistemas Criados</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-number">100%</span>
+                    <span class="metric-label">Código no GitHub</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-number">9</span>
+                    <span class="metric-label">Banners na SNCT</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-number">2</span>
+                    <span class="metric-label">Turmas Envolvidas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Repositórios dos Alunos -->
+        <section id="projetos">
+            <h2>Projetos e Repositórios</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>Class-Up</h3>
+                            <span class="project-tag">ODS 4 · Educação de Qualidade</span>
+                        </div>
+                        <p class="project-desc">Agenda escolar inteligente desenvolvida para otimizar a rotina de estudos e a gestão do tempo acadêmico de estudantes do ensino técnico.</p>
+                    </div>
+                    <a href="https://github.com/PolarIF/CIass-Up" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>EcoMerenda</h3>
+                            <span class="project-tag">ODS 12 · Consumo Responsável</span>
+                        </div>
+                        <p class="project-desc">Sistema focado no monitoramento e controle do desperdício de alimentos em refeitórios e cantinas de ambiente escolar.</p>
+                    </div>
+                    <a href="https://github.com/Gabriel1532H/Projeto-desenvolvimento/tree/master" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>Green Recycling</h3>
+                            <span class="project-tag">ODS 11 · Cidades Sustentáveis</span>
+                        </div>
+                        <p class="project-desc">Plataforma colaborativa para conectar cidadãos e pontos de coleta, promovendo a reciclagem de resíduos sólidos.</p>
+                    </div>
+                    <a href="https://github.com/Larissa23456/Projeto-Reciclagem-Para-Todos" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>EXPOLAB</h3>
+                            <span class="project-tag">ODS 9 · Inovação e Pesquisa</span>
+                        </div>
+                        <p class="project-desc">Catálogo digital para registro, difusão e preservação de trabalhos acadêmicos e científicos de estudantes do IFRO.</p>
+                    </div>
+                    <a href="https://github.com/StreetLzo/Projeto-Catalogo2.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>LeituraPlay</h3>
+                            <span class="project-tag">ODS 4 · Educação e Cultura</span>
+                        </div>
+                        <p class="project-desc">Clube colaborativo para recomendação de livros, avaliações e incentivo ao hábito de leitura entre jovens estudantes.</p>
+                    </div>
+                    <a href="https://github.com/maristeca/readme-clube-de-livros.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>ADOCÃO</h3>
+                            <span class="project-tag">ODS 15 · Vida Terrestre</span>
+                        </div>
+                        <p class="project-desc">Sistema de apoio e intermediação para adoção responsável de animais, conectando abrigos, voluntários e adotantes.</p>
+                    </div>
+                    <a href="https://github.com/dudinha0202a/projeto_adocao.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>AgroSustent</h3>
+                            <span class="project-tag">ODS 2 · Agricultura Sustentável</span>
+                        </div>
+                        <p class="project-desc">Plataforma de aproximação entre produtores rurais locais e a comunidade para comercialização direta e sustentável.</p>
+                    </div>
+                    <a href="https://github.com/lauanerayra/AgroSustent.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>EVOA</h3>
+                            <span class="project-tag">ODS 13 · Ação Climática</span>
+                        </div>
+                        <p class="project-desc">Ecologia, Vigilância, Organização e Ação: sistema voltado para conscientização e monitoramento de ações ambientais urbanas.</p>
+                    </div>
+                    <a href="https://github.com/math490/EVOA" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>Prato Feito</h3>
+                            <span class="project-tag">ODS 12 · Consumo Consciente</span>
+                        </div>
+                        <p class="project-desc">Aplicativo para agendamento e reserva antecipada de refeições, reduzindo filas e otimizando a demanda em restaurantes locais.</p>
+                    </div>
+                    <a href="https://github.com/ascakanba/projeto-eudoxia" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>Resgate Pet</h3>
+                            <span class="project-tag">ODS 15 · Proteção Animal</span>
+                        </div>
+                        <p class="project-desc">Aplicação voltada para apoio a resgates e processos de adoção de animais abandonados ou em situação de vulnerabilidade.</p>
+                    </div>
+                    <a href="https://github.com/Len6666/resgateproj.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <div class="project-header">
+                            <h3>MySchool</h3>
+                            <span class="project-tag">ODS 4 · Gestão Escolar</span>
+                        </div>
+                        <p class="project-desc">Sistema de gerenciamento de espaços físicos, turmas e salas de aula para otimização da infraestrutura escolar.</p>
+                    </div>
+                    <a href="https://github.com/Wydemanu/My-School-app.git" target="_blank" class="btn-github">Acessar no GitHub</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Galeria de Fotos / Registros da SNCT -->
+       <section id="galeria">
+            <h2>Registros das Apresentações (SNCT)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 780px;">Confira momentos dos discentes durante a fase de prototipagem, testes e a exposição final dos banners na Semana Nacional de Ciência e Tecnologia:</p>
+ 
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="fotos/foto1.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto2.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto3.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto4.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto5.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto6.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto7.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto8.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto9.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto10.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto11.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="fotos/foto12.jpeg" alt="Aluno(a) apresentando banner na SNCT" style="width:100%; height:160px; object-fit:cover; display:block;">
+                    <div class="gallery-caption">Apresentação do banner na SNCT.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Coordenado por Profa. Eudoxia Lottie Silva Moura &amp; Coequipe · IFRO Campus Ariquemes</p>
+    </footer>
+
+</body>
+</html>
